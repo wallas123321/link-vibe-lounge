@@ -1,10 +1,7 @@
-import { Fragment } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Heart, Crown } from "lucide-react";
-import { ZapLiberalDownload } from "@/components/zapliberal-download";
 import heroAvatar from "@/assets/casal-avatar.jpg";
 
-import maringaLogo from "@/assets/maringa-hot-icon.png";
 import privacyLogo from "@/assets/privacy-icon.png";
 import { SITE_URL, DEFAULT_TITLE, DEFAULT_DESCRIPTION, SEO_KEYWORDS, SITE_JSONLD } from "@/lib/seo";
 
@@ -50,13 +47,6 @@ const links: LinkItem[] = [
     logo: privacyLogo,
     featured: true,
   },
-  {
-    label: "Maringá Hot",
-    sub: "Rede social para pessoas do meio liberal de Maringá e Região",
-    href: "https://maringahot.club",
-    icon: Heart,
-    logo: maringaLogo,
-  },
 ];
 
 function Index() {
@@ -100,7 +90,7 @@ function Index() {
         </div>
 
         <nav className="mt-10 flex w-full flex-col gap-3">
-          {links.map((l, index) => {
+          {links.map((l) => {
             const Icon = l.icon;
             const isInternal = !!l.to;
             const Wrapper = isInternal ? Link : "a";
@@ -134,15 +124,13 @@ function Index() {
             );
 
             return (
-              <Fragment key={l.label}>
-              {index === 1 && <ZapLiberalDownload />}
               <Wrapper
+                key={l.label}
                 {...wrapperProps}
                 className="bg-button-gradient group relative flex items-center gap-4 overflow-hidden rounded-2xl px-5 py-4 shadow-button-elegant transition-all hover:scale-[1.02] hover:shadow-glow"
               >
                 {content}
               </Wrapper>
-              </Fragment>
             );
           })}
         </nav>
