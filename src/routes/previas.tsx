@@ -84,6 +84,19 @@ function PreviasPage() {
           </p>
         </header>
 
+        <video
+          aria-label="Vídeo de prévia"
+          className="mx-auto mb-6 block aspect-[9/16] w-full max-w-[19rem] rounded-xl bg-black object-contain"
+          width={540}
+          height={960}
+          src="/videos/previa.mp4"
+          autoPlay
+          muted
+          playsInline
+          controls
+          preload="metadata"
+        />
+
         <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           <UploadedPhotos />
           {items.map((item) => (
