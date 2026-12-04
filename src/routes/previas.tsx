@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import { ArrowLeft, Eye, Flame } from "lucide-react";
 import snap46 from "@/assets/previas/snap46.png";
 import snap39 from "@/assets/previas/snap39.png";
@@ -57,6 +58,30 @@ const items: PhotoItem[] = [
 ];
 
 function PreviasPage() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+
+    let active = true;
+    video.muted = false;
+
+    void video.play().catch((error: unknown) => {
+      if (!active || !(error instanceof DOMException) || error.name !== "NotAllowedError") {
+        return;
+      }
+
+      video.muted = true;
+      // If the browser also blocks muted autoplay, the native controls remain available.
+      void video.play().catch(() => {});
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   return (
     <main className="bg-hero relative min-h-screen overflow-hidden">
       <div className="pointer-events-none absolute -top-40 -left-40 h-[500px] w-[500px] rounded-full bg-crimson/30 blur-[120px] animate-smoke" />
@@ -85,13 +110,12 @@ function PreviasPage() {
         </header>
 
         <video
+          ref={videoRef}
           aria-label="Vídeo de prévia"
           className="mx-auto mb-6 block aspect-[9/16] w-full max-w-[19rem] rounded-xl bg-black object-contain"
           width={540}
           height={960}
           src="/videos/previa.mp4"
-          autoPlay
-          muted
           playsInline
           controls
           preload="metadata"
