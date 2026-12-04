@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
+import { Content as DialogPanel } from "@radix-ui/react-dialog";
+import { useRef, useState } from "react";
 import { ArrowLeft, Eye, Flame } from "lucide-react";
 import snap46 from "@/assets/previas/snap46.png";
 import snap39 from "@/assets/previas/snap39.png";
@@ -11,6 +12,7 @@ import foto7 from "@/assets/previas/foto7.jpg";
 import foto9 from "@/assets/previas/foto9.png";
 import { SITE_URL } from "@/lib/seo";
 import { UploadedPhotos } from "@/components/uploaded-photos";
+import { Dialog, DialogDescription, DialogOverlay, DialogPortal, DialogTitle } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/previas")({
   head: () => ({
@@ -59,28 +61,18 @@ const items: PhotoItem[] = [
 
 function PreviasPage() {
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [ageConfirmed, setAgeConfirmed] = useState(false);
 
-  useEffect(() => {
+  function confirmAge() {
     const video = videoRef.current;
-    if (!video) return;
-
-    let active = true;
-    video.muted = false;
-
-    void video.play().catch((error: unknown) => {
-      if (!active || !(error instanceof DOMException) || error.name !== "NotAllowedError") {
-        return;
-      }
-
-      video.muted = true;
-      // If the browser also blocks muted autoplay, the native controls remain available.
+    if (video) {
+      video.muted = false;
+      video.volume = 1;
+      // Call play during the click so the browser can authorize audio.
       void video.play().catch(() => {});
-    });
-
-    return () => {
-      active = false;
-    };
-  }, []);
+    }
+    setAgeConfirmed(true);
+  }
 
   return (
     <main className="bg-hero relative min-h-screen overflow-hidden">
@@ -108,6 +100,34 @@ function PreviasPage() {
             Clique para assistir
           </p>
         </header>
+
+        <Dialog open={!ageConfirmed}>
+          <DialogPortal>
+            <DialogOverlay className="backdrop-blur-sm" />
+            <DialogPanel
+              className="fixed top-1/2 left-1/2 z-50 w-[calc(100%_-_2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 rounded-2xl border border-rose/30 bg-background p-6 text-center shadow-lg"
+              onCloseAutoFocus={(event) => {
+                event.preventDefault();
+                videoRef.current?.focus();
+              }}
+            >
+              <DialogTitle>Conteúdo para maiores de 18 anos</DialogTitle>
+              <DialogDescription className="mt-2">
+                Ao confirmar sua idade, o vídeo começa com som.
+              </DialogDescription>
+              <button
+                type="button"
+                className="bg-button-gradient mt-5 w-full rounded-xl px-5 py-3 font-semibold text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+                onClick={confirmAge}
+              >
+                Tenho +18 anos
+              </button>
+              <Link to="/" className="mt-4 inline-block text-sm text-muted-foreground underline">
+                Voltar ao início
+              </Link>
+            </DialogPanel>
+          </DialogPortal>
+        </Dialog>
 
         <video
           ref={videoRef}
