@@ -74,17 +74,27 @@ function PurchaseExamples() {
 
   useEffect(() => {
     let next = 0;
+    let showTimer: number;
     let hideTimer: number | undefined;
-    const showTimer = window.setInterval(() => {
-      if (document.hidden) return;
 
-      setCouple(exampleCouples[next]);
-      next = (next + 1) % exampleCouples.length;
-      hideTimer = window.setTimeout(() => setCouple(null), 3000);
-    }, 5000);
+    function scheduleNotification() {
+      const delay = 8000 + Math.floor(Math.random() * 7001);
+
+      showTimer = window.setTimeout(() => {
+        if (!document.hidden) {
+          setCouple(exampleCouples[next]);
+          next = (next + 1) % exampleCouples.length;
+          hideTimer = window.setTimeout(() => setCouple(null), 3000);
+        }
+
+        scheduleNotification();
+      }, delay);
+    }
+
+    scheduleNotification();
 
     return () => {
-      window.clearInterval(showTimer);
+      window.clearTimeout(showTimer);
       window.clearTimeout(hideTimer);
     };
   }, []);
