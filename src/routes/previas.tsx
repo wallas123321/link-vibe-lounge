@@ -113,7 +113,7 @@ function PreviasPage() {
             >
               <DialogTitle>Conteúdo para maiores de 18 anos</DialogTitle>
               <DialogDescription className="mt-2">
-                Ao confirmar sua idade, o vídeo começa com som.
+                Confirme sua idade para continuar.
               </DialogDescription>
               <button
                 type="button"
