@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Content as DialogPanel } from "@radix-ui/react-dialog";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Eye, Flame } from "lucide-react";
 import snap46 from "@/assets/previas/snap46.png";
 import snap39 from "@/assets/previas/snap39.png";
@@ -58,6 +58,47 @@ const items: PhotoItem[] = [
   { id: "7", title: "Sentando gostoso", views: "14.6k", thumb: foto7 },
   { id: "8", title: "Gozada na boca", views: "19.8k", thumb: foto9 },
 ];
+
+const exampleCouples = [
+  "casalraiz34",
+  "casalnoturno27",
+  "casalemsintonia",
+  "casaldueto51",
+  "casalviajante92",
+  "casalcomplice",
+];
+
+function PurchaseExamples() {
+  const [couple, setCouple] = useState<string | null>(null);
+
+  useEffect(() => {
+    let next = 0;
+    let hideTimer: number | undefined;
+    const showTimer = window.setInterval(() => {
+      if (document.hidden) return;
+
+      setCouple(exampleCouples[next]);
+      next = (next + 1) % exampleCouples.length;
+      hideTimer = window.setTimeout(() => setCouple(null), 3000);
+    }, 5000);
+
+    return () => {
+      window.clearInterval(showTimer);
+      window.clearTimeout(hideTimer);
+    };
+  }, []);
+
+  if (!couple) return null;
+
+  return (
+    <div className="pointer-events-none fixed bottom-4 left-4 z-40 max-w-[calc(100%_-_2rem)] rounded-xl border border-rose/30 bg-background px-4 py-3 shadow-lg">
+      <p className="text-xs font-medium text-muted-foreground">Simulação</p>
+      <p className="mt-0.5 text-sm text-foreground">
+        <strong>{couple}</strong> acabou de comprar.
+      </p>
+    </div>
+  );
+}
 
 function PreviasPage() {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -197,6 +238,7 @@ function PreviasPage() {
           </a>
         </section>
       </div>
+      {ageConfirmed && <PurchaseExamples />}
     </main>
   );
 }
