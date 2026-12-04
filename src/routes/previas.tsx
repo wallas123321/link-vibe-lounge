@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Content as DialogPanel } from "@radix-ui/react-dialog";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, Eye, Flame } from "lucide-react";
+import privacyLogo from "@/assets/privacy-icon.png";
 import snap46 from "@/assets/previas/snap46.png";
 import snap39 from "@/assets/previas/snap39.png";
 import picsart from "@/assets/previas/picsart.jpg";
@@ -91,9 +92,9 @@ function PurchaseExamples() {
   if (!couple) return null;
 
   return (
-    <div className="pointer-events-none fixed bottom-4 left-4 z-40 max-w-[calc(100%_-_2rem)] rounded-xl border border-rose/30 bg-background px-4 py-3 shadow-lg">
-      <p className="text-xs font-medium text-muted-foreground">Simulação</p>
-      <p className="mt-0.5 text-sm text-foreground">
+    <div className="pointer-events-none fixed bottom-4 left-4 z-40 flex max-w-[calc(100%_-_2rem)] items-center gap-3 rounded-xl border border-rose/30 bg-background px-4 py-3 shadow-lg">
+      <img src={privacyLogo} alt="Privacy" className="h-9 w-16 shrink-0 rounded-md bg-white object-contain p-1.5" />
+      <p className="text-sm text-foreground">
         <strong>{couple}</strong> acabou de comprar.
       </p>
     </div>
