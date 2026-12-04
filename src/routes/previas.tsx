@@ -123,6 +123,7 @@ function PurchaseExamples() {
 function PreviasPage() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [ageConfirmed, setAgeConfirmed] = useState(false);
+  const [showVideoLink, setShowVideoLink] = useState(false);
 
   function confirmAge() {
     const video = videoRef.current;
@@ -190,17 +191,32 @@ function PreviasPage() {
           </DialogPortal>
         </Dialog>
 
-        <video
-          ref={videoRef}
-          aria-label="Vídeo de prévia"
-          className="mx-auto mb-6 block aspect-[9/16] w-full max-w-[19rem] rounded-xl bg-black object-contain"
-          width={540}
-          height={960}
-          src="/videos/previa.mp4"
-          playsInline
-          controls
-          preload="metadata"
-        />
+        <div className="relative mx-auto mb-6 w-full max-w-[19rem]">
+          <video
+            ref={videoRef}
+            aria-label="Vídeo de prévia"
+            className="block aspect-[9/16] w-full rounded-xl bg-black object-contain"
+            width={540}
+            height={960}
+            src="/videos/previa.mp4"
+            playsInline
+            controls
+            preload="metadata"
+            onTimeUpdate={({ currentTarget: { currentTime, duration } }) => {
+              setShowVideoLink(Number.isFinite(duration) && duration - currentTime <= 10);
+            }}
+          />
+          {ageConfirmed && showVideoLink && (
+            <a
+              href={CHECKOUT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-button-gradient absolute inset-x-3 bottom-16 rounded-xl px-4 py-3 text-center text-sm font-bold text-white shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+            >
+              CLIQUE AQUI E ASSISTA TODOS OS NOSSOS VÍDEOS
+            </a>
+          )}
+        </div>
 
         <section className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
           <UploadedPhotos />
