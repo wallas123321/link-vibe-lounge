@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as PreviasRouteImport } from './routes/previas'
+import { Route as Previas2RouteImport } from './routes/previas2'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -28,35 +29,44 @@ const PreviasRoute = PreviasRouteImport.update({
   path: '/previas',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Previas2Route = Previas2RouteImport.update({
+  id: '/previas2',
+  path: '/previas2',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/previas': typeof PreviasRoute
+  '/previas2': typeof Previas2Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/previas': typeof PreviasRoute
+  '/previas2': typeof Previas2Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/previas': typeof PreviasRoute
+  '/previas2': typeof Previas2Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/previas'
+  fullPaths: '/' | '/admin' | '/previas' | '/previas2'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/previas'
-  id: '__root__' | '/' | '/admin' | '/previas'
+  to: '/' | '/admin' | '/previas' | '/previas2'
+  id: '__root__' | '/' | '/admin' | '/previas' | '/previas2'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   PreviasRoute: typeof PreviasRoute
+  Previas2Route: typeof Previas2Route
 }
 
 declare module '@tanstack/react-router' {
@@ -82,6 +92,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PreviasRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/previas2': {
+      id: '/previas2'
+      path: '/previas2'
+      fullPath: '/previas2'
+      preLoaderRoute: typeof Previas2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -89,6 +106,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   PreviasRoute: PreviasRoute,
+  Previas2Route: Previas2Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
