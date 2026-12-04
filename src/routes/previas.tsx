@@ -60,17 +60,26 @@ const items: PhotoItem[] = [
   { id: "8", title: "Gozada na boca", views: "19.8k", thumb: foto9 },
 ];
 
-const exampleCouples = [
-  "casalraiz34",
-  "casalnoturno27",
-  "casalemsintonia",
-  "casaldueto51",
-  "casalviajante92",
-  "casalcomplice",
+const exampleNames = [
+  "F**** Souza",
+  "M**** Silva",
+  "A**** Santos",
+  "J**** Oliveira",
+  "L**** Pereira",
+  "R**** Costa",
+  "C**** Rodrigues",
+  "B**** Almeida",
+  "T**** Ferreira",
+  "P**** Lima",
+  "G**** Ribeiro",
+  "D**** Carvalho",
+  "V**** Martins",
+  "N**** Gomes",
+  "S**** Rocha",
 ];
 
 function PurchaseExamples() {
-  const [couple, setCouple] = useState<string | null>(null);
+  const [displayName, setDisplayName] = useState<string | null>(null);
 
   useEffect(() => {
     let next = 0;
@@ -82,9 +91,9 @@ function PurchaseExamples() {
 
       showTimer = window.setTimeout(() => {
         if (!document.hidden) {
-          setCouple(exampleCouples[next]);
-          next = (next + 1) % exampleCouples.length;
-          hideTimer = window.setTimeout(() => setCouple(null), 3000);
+          setDisplayName(exampleNames[next]);
+          next = (next + 1) % exampleNames.length;
+          hideTimer = window.setTimeout(() => setDisplayName(null), 3000);
         }
 
         scheduleNotification();
@@ -99,13 +108,13 @@ function PurchaseExamples() {
     };
   }, []);
 
-  if (!couple) return null;
+  if (!displayName) return null;
 
   return (
     <div className="pointer-events-none fixed bottom-4 left-4 z-40 flex max-w-[calc(100%_-_2rem)] items-center gap-3 rounded-xl border border-rose/30 bg-background px-4 py-3 shadow-lg">
       <img src={privacyLogo} alt="Privacy" className="h-9 w-16 shrink-0 rounded-md bg-white object-contain p-1.5" />
       <p className="text-sm text-foreground">
-        <strong>{couple}</strong> acabou de comprar.
+        <strong>{displayName}</strong> acabou de comprar.
       </p>
     </div>
   );
